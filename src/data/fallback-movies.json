@@ -1,0 +1,218 @@
+[
+  {
+    "id": 278,
+    "title": "Cadena perpetua",
+    "overview": "Un banquero es condenado a cadena perpetua por un crimen que no cometió y encuentra esperanza y amistad dentro de la prisión de Shawshank.",
+    "posterUrl": null,
+    "rating": 8.7,
+    "year": 1994,
+    "genres": ["Drama", "Crimen"]
+  },
+  {
+    "id": 238,
+    "title": "El padrino",
+    "overview": "La historia de la familia Corleone, una de las dinastías más poderosas del crimen organizado en Estados Unidos.",
+    "posterUrl": null,
+    "rating": 8.7,
+    "year": 1972,
+    "genres": ["Drama", "Crimen"]
+  },
+  {
+    "id": 424,
+    "title": "La lista de Schindler",
+    "overview": "Un empresario alemán salva la vida de más de mil judíos durante el Holocausto empleándolos en sus fábricas.",
+    "posterUrl": null,
+    "rating": 8.6,
+    "year": 1993,
+    "genres": ["Drama", "Historia", "Guerra"]
+  },
+  {
+    "id": 240,
+    "title": "El padrino: Parte II",
+    "overview": "La saga de la familia Corleone continúa, mostrando el ascenso de Vito y la caída de Michael.",
+    "posterUrl": null,
+    "rating": 8.6,
+    "year": 1974,
+    "genres": ["Drama", "Crimen"]
+  },
+  {
+    "id": 129,
+    "title": "El viaje de Chihiro",
+    "overview": "Una niña queda atrapada en un mundo mágico gobernado por dioses, brujas y espíritus.",
+    "posterUrl": null,
+    "rating": 8.5,
+    "year": 2001,
+    "genres": ["Animación", "Fantasía", "Familia"]
+  },
+  {
+    "id": 155,
+    "title": "El caballero de la noche",
+    "overview": "Batman se enfrenta al Joker, un criminal que quiere sumir Gotham en el caos.",
+    "posterUrl": null,
+    "rating": 8.5,
+    "year": 2008,
+    "genres": ["Drama", "Acción", "Crimen"]
+  },
+  {
+    "id": 680,
+    "title": "Pulp Fiction",
+    "overview": "Las vidas de dos sicarios, un boxeador y una pareja de ladrones se entrelazan en cuatro historias de violencia y redención.",
+    "posterUrl": null,
+    "rating": 8.5,
+    "year": 1994,
+    "genres": ["Crimen", "Drama"]
+  },
+  {
+    "id": 122,
+    "title": "El señor de los anillos: El retorno del rey",
+    "overview": "Gandalf y Aragorn lideran el mundo de los hombres contra el ejército de Sauron para distraer su atención de Frodo y Sam.",
+    "posterUrl": null,
+    "rating": 8.5,
+    "year": 2003,
+    "genres": ["Aventura", "Fantasía", "Acción"]
+  },
+  {
+    "id": 13,
+    "title": "Forrest Gump",
+    "overview": "Las presidencias, la guerra de Vietnam y otros eventos históricos vistos a través de los ojos de un hombre de Alabama con buen corazón.",
+    "posterUrl": null,
+    "rating": 8.5,
+    "year": 1994,
+    "genres": ["Comedia", "Drama", "Romance"]
+  },
+  {
+    "id": 550,
+    "title": "El club de la pelea",
+    "overview": "Un oficinista insomne y un fabricante de jabón forman un club de lucha clandestino que se convierte en algo mucho más grande.",
+    "posterUrl": null,
+    "rating": 8.4,
+    "year": 1999,
+    "genres": ["Drama"]
+  },
+  {
+    "id": 372058,
+    "title": "Your Name",
+    "overview": "Dos adolescentes descubren que están conectados de una manera extraña e intercambian cuerpos.",
+    "posterUrl": null,
+    "rating": 8.4,
+    "year": 2016,
+    "genres": ["Animación", "Drama", "Romance"]
+  },
+  {
+    "id": 496243,
+    "title": "Parásitos",
+    "overview": "Una familia pobre se infiltra en la vida de una familia adinerada con consecuencias inesperadas.",
+    "posterUrl": null,
+    "rating": 8.5,
+    "year": 2019,
+    "genres": ["Comedia", "Drama", "Thriller"]
+  },
+  {
+    "id": 27205,
+    "title": "Origen",
+    "overview": "Un ladrón que roba secretos corporativos a través del uso de la tecnología para compartir sueños recibe la tarea inversa de plantar una idea.",
+    "posterUrl": null,
+    "rating": 8.4,
+    "year": 2010,
+    "genres": ["Acción", "Ciencia ficción", "Aventura"]
+  },
+  {
+    "id": 157336,
+    "title": "Interstellar",
+    "overview": "Un grupo de exploradores viaja a través de un agujero de gusano en el espacio para asegurar el futuro de la humanidad.",
+    "posterUrl": null,
+    "rating": 8.4,
+    "year": 2014,
+    "genres": ["Aventura", "Drama", "Ciencia ficción"]
+  },
+  {
+    "id": 769,
+    "title": "GoodFellas",
+    "overview": "La historia real de Henry Hill y su vida dentro de la mafia, cubriendo su relación con su esposa y sus compañeros gánsteres.",
+    "posterUrl": null,
+    "rating": 8.4,
+    "year": 1990,
+    "genres": ["Drama", "Crimen"]
+  },
+  {
+    "id": 129725,
+    "title": "Coco",
+    "overview": "Un niño soñador es transportado a la tierra de los muertos y busca la verdadera historia detrás de la historia de su familia.",
+    "posterUrl": null,
+    "rating": 8.2,
+    "year": 2017,
+    "genres": ["Animación", "Familia", "Fantasía"]
+  },
+  {
+    "id": 496450,
+    "title": "Spider-Man: Un nuevo universo",
+    "overview": "Miles Morales se convierte en el Spider-Man de su realidad y debe unir fuerzas con otros cinco Spider-Man de universos alternos.",
+    "posterUrl": null,
+    "rating": 8.4,
+    "year": 2018,
+    "genres": ["Animación", "Acción", "Aventura"]
+  },
+  {
+    "id": 19404,
+    "title": "Dilwale Dulhania Le Jayenge",
+    "overview": "Raj y Simran se enamoran durante unas vacaciones por Europa, pero deben enfrentar la oposición familiar.",
+    "posterUrl": null,
+    "rating": 8.6,
+    "year": 1995,
+    "genres": ["Comedia", "Drama", "Romance"]
+  },
+  {
+    "id": 429,
+    "title": "El bueno, el malo y el feo",
+    "overview": "Tres pistoleros compiten por encontrar una fortuna en oro enterrada durante la Guerra Civil estadounidense.",
+    "posterUrl": null,
+    "rating": 8.5,
+    "year": 1966,
+    "genres": ["Western"]
+  },
+  {
+    "id": 346,
+    "title": "Sueños de libertad",
+    "overview": "Una historia sobre la esperanza y la amistad ambientada en una prisión.",
+    "posterUrl": null,
+    "rating": 8.0,
+    "year": 2001,
+    "genres": ["Drama"]
+  },
+  {
+    "id": 78,
+    "title": "Blade Runner",
+    "overview": "Un cazarrecompensas debe perseguir y eliminar a cuatro replicantes que han regresado ilegalmente a la Tierra.",
+    "posterUrl": null,
+    "rating": 8.0,
+    "year": 1982,
+    "genres": ["Ciencia ficción", "Drama"]
+  },
+  {
+    "id": 496449,
+    "title": "Soul",
+    "overview": "Un músico de jazz busca el camino de regreso a su cuerpo tras un accidente que lo separa de su vida en la Tierra.",
+    "posterUrl": null,
+    "rating": 8.0,
+    "year": 2020,
+    "genres": ["Animación", "Comedia", "Fantasía"]
+  },
+  {
+    "id": 475557,
+    "title": "Joker",
+    "overview": "En Gotham City, el comediante fallido Arthur Fleck se convierte en el criminal conocido como el Joker.",
+    "posterUrl": null,
+    "rating": 8.2,
+    "year": 2019,
+    "genres": ["Crimen", "Thriller", "Drama"]
+  },
+  {
+    "id": 508442,
+    "title": "Un lugar en silencio",
+    "overview": "Una familia debe vivir en silencio para esconderse de criaturas que cazan a base de sonido.",
+    "posterUrl": null,
+    "rating": 7.9,
+    "year": 2018,
+    "genres": ["Terror", "Ciencia ficción", "Drama"]
+  }
+]

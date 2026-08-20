@@ -1,0 +1,376 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Footer from '../components/Footer.astro';
+import MovieCard from '../components/MovieCard.astro';
+import FilterBar from '../components/FilterBar.astro';
+import StatCard from '../components/StatCard.astro';
+import { getMovies } from '../lib/tmdb.js';
+
+const movies = await getMovies();
+
+const allGenres = [...new Set(movies.flatMap((movie) => movie.genres))].sort((a, b) =>
+  a.localeCompare(b)
+);
+
+const featured = [...movies].sort((a, b) => b.rating - a.rating).slice(0, 4);
+
+const averageRating =
+  movies.reduce((sum, movie) => sum + movie.rating, 0) / (movies.length || 1);
+---
+
+<Layout title="CineLista · Catálogo de películas">
+  <Header />
+
+  <main>
+    <Hero totalMovies={movies.length} />
+
+    <section class="section" id="catalogo">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Catálogo</h2>
+          <p>Buscá por título, filtrá por género y ordená como prefieras.</p>
+        </div>
+
+        <FilterBar genres={allGenres} />
+
+        <div class="movie-grid" id="movie-grid">
+          {movies.map((movie) => (
+            <MovieCard
+              id={movie.id}
+              title={movie.title}
+              overview={movie.overview}
+              posterUrl={movie.posterUrl}
+              rating={movie.rating}
+              year={movie.year}
+              genres={movie.genres}
+            />
+          ))}
+        </div>
+
+        <p id="empty-state" class="empty-state" hidden>
+          No se encontraron películas con esos filtros. Probá cambiar la búsqueda.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="destacadas">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Destacadas</h2>
+          <p>Las mejor puntuadas de todo el catálogo.</p>
+        </div>
+
+        <div class="movie-grid">
+          {featured.map((movie) => (
+            <MovieCard
+              id={movie.id}
+              title={movie.title}
+              overview={movie.overview}
+              posterUrl={movie.posterUrl}
+              rating={movie.rating}
+              year={movie.year}
+              genres={movie.genres}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Sobre el proyecto</h2>
+          <p>
+            CineLista es un catálogo estático hecho con Astro para la actividad
+            diagnóstico de Frontend. Los datos se obtienen de la API de TMDB
+            durante el build, y toda la interactividad (búsqueda, filtros,
+            orden, modal de detalle y tema oscuro) corre con JavaScript
+            vanilla en el navegador, sin frameworks ni librerías extra.
+          </p>
+        </div>
+
+        <div class="stats-grid">
+          <StatCard icon="🎞️" label="Películas en catálogo" value={String(movies.length)} />
+          <StatCard icon="🏷️" label="Géneros distintos" value={String(allGenres.length)} />
+          <StatCard icon="⭐" label="Rating promedio" value={averageRating.toFixed(1)} />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  <!-- Modal de detalle de película, reutilizado por todas las cards -->
+  <dialog id="movie-dialog" class="movie-dialog">
+    <button id="dialog-close" class="dialog-close" type="button" aria-label="Cerrar">✕</button>
+    <div class="dialog-content">
+      <div class="dialog-poster" id="dialog-poster"></div>
+      <div class="dialog-body">
+        <h3 id="dialog-title"></h3>
+        <p class="dialog-meta" id="dialog-meta"></p>
+        <p class="dialog-genres" id="dialog-genres"></p>
+        <p class="dialog-overview" id="dialog-overview"></p>
+      </div>
+    </div>
+  </dialog>
+</Layout>
+
+<style>
+  .section-alt {
+    background: var(--surface);
+    border-block: 1px solid var(--border);
+  }
+
+  .movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1.1rem;
+  }
+
+  .empty-state {
+    text-align: center;
+    color: var(--text-muted);
+    padding-block: 2.5rem;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+  }
+
+  .movie-dialog {
+    max-width: min(640px, 92vw);
+    width: 100%;
+    border: none;
+    border-radius: var(--radius);
+    padding: 0;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow);
+  }
+
+  .movie-dialog::backdrop {
+    background: rgba(10, 10, 20, 0.6);
+    backdrop-filter: blur(2px);
+  }
+
+  .dialog-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    border: none;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    cursor: pointer;
+    z-index: 1;
+  }
+
+  .dialog-content {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+  }
+
+  .dialog-poster {
+    background: var(--surface-hover);
+    background-size: cover;
+    background-position: center;
+    min-height: 220px;
+    border-radius: var(--radius) 0 0 var(--radius);
+  }
+
+  .dialog-body {
+    padding: 1.5rem 1.5rem 1.75rem;
+    min-width: 0;
+  }
+
+  .dialog-body h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .dialog-meta,
+  .dialog-genres {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .dialog-overview {
+    margin-top: 0.75rem;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 480px) {
+    .dialog-content {
+      grid-template-columns: 1fr;
+    }
+
+    .dialog-poster {
+      min-height: 200px;
+      border-radius: var(--radius) var(--radius) 0 0;
+    }
+  }
+</style>
+
+<script>
+  // --- Filtros, búsqueda y orden del catálogo ---
+  // Todo se hace sobre las cards ya renderizadas por Astro: se muestran/ocultan
+  // (hidden) y se reordenan en el DOM (appendChild) según los controles.
+
+  const grid = document.getElementById('movie-grid');
+  const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
+  const genreSelect = document.getElementById('genre-select') as HTMLSelectElement | null;
+  const sortSelect = document.getElementById('sort-select') as HTMLSelectElement | null;
+  const resultsCount = document.getElementById('results-count');
+  const emptyState = document.getElementById('empty-state');
+
+  function normalize(text: string) {
+    return text
+      .normalize('NFD')
+      .replace(/[̀-ͯ]/g, '')
+      .toLowerCase();
+  }
+
+  function applyFilters() {
+    if (!grid) return;
+
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-movie-card]'));
+    const query = normalize(searchInput?.value.trim() ?? '');
+    const genre = genreSelect?.value ?? 'all';
+
+    let visibleCount = 0;
+
+    for (const card of cards) {
+      const title = normalize(card.dataset.title ?? '');
+      const genres = (card.dataset.genres ?? '').split(',');
+
+      const matchesQuery = query === '' || title.includes(query);
+      const matchesGenre = genre === 'all' || genres.includes(genre);
+      const isVisible = matchesQuery && matchesGenre;
+
+      card.hidden = !isVisible;
+      if (isVisible) visibleCount += 1;
+    }
+
+    if (resultsCount) {
+      resultsCount.textContent = `${visibleCount} película${visibleCount === 1 ? '' : 's'} encontrada${
+        visibleCount === 1 ? '' : 's'
+      }`;
+    }
+
+    if (emptyState) {
+      emptyState.hidden = visibleCount !== 0;
+    }
+  }
+
+  function applySort() {
+    if (!grid || !sortSelect) return;
+
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-movie-card]'));
+    const [key, direction] = sortSelect.value.split('-');
+
+    cards.sort((a, b) => {
+      let comparison = 0;
+
+      if (key === 'rating') {
+        comparison = Number(a.dataset.rating) - Number(b.dataset.rating);
+      } else if (key === 'year') {
+        comparison = Number(a.dataset.year || 0) - Number(b.dataset.year || 0);
+      } else {
+        comparison = (a.dataset.title ?? '').localeCompare(b.dataset.title ?? '');
+      }
+
+      return direction === 'desc' ? -comparison : comparison;
+    });
+
+    for (const card of cards) {
+      grid.appendChild(card);
+    }
+  }
+
+  searchInput?.addEventListener('input', applyFilters);
+  genreSelect?.addEventListener('change', applyFilters);
+  sortSelect?.addEventListener('change', () => {
+    applySort();
+    applyFilters();
+  });
+
+  // Orden y filtro inicial al cargar la página
+  applySort();
+  applyFilters();
+
+  // --- Modal de detalle de película ---
+
+  const dialog = document.getElementById('movie-dialog') as HTMLDialogElement | null;
+  const dialogClose = document.getElementById('dialog-close');
+  const dialogPoster = document.getElementById('dialog-poster');
+  const dialogTitle = document.getElementById('dialog-title');
+  const dialogMeta = document.getElementById('dialog-meta');
+  const dialogGenres = document.getElementById('dialog-genres');
+  const dialogOverview = document.getElementById('dialog-overview');
+
+  function openDialogFor(card: HTMLElement) {
+    if (!dialog) return;
+
+    const poster = card.dataset.poster;
+
+    if (dialogPoster) {
+      dialogPoster.style.backgroundImage = poster ? `url("${poster}")` : 'none';
+    }
+    if (dialogTitle) dialogTitle.textContent = card.dataset.title ?? '';
+    if (dialogMeta) {
+      dialogMeta.textContent = `${card.dataset.year || 's/f'} · ⭐ ${card.dataset.rating}`;
+    }
+    if (dialogGenres) {
+      dialogGenres.textContent = (card.dataset.genres ?? '').split(',').join(' · ');
+    }
+    if (dialogOverview) dialogOverview.textContent = card.dataset.overview ?? '';
+
+    dialog.showModal();
+  }
+
+  grid?.addEventListener('click', (event) => {
+    const card = (event.target as HTMLElement).closest<HTMLElement>('[data-movie-card]');
+    if (card) openDialogFor(card);
+  });
+
+  grid?.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    const card = (event.target as HTMLElement).closest<HTMLElement>('[data-movie-card]');
+    if (card) {
+      event.preventDefault();
+      openDialogFor(card);
+    }
+  });
+
+  const featuredGrids = document.querySelectorAll('.movie-grid');
+  featuredGrids.forEach((el) => {
+    if (el === grid) return;
+    el.addEventListener('click', (event) => {
+      const card = (event.target as HTMLElement).closest<HTMLElement>('[data-movie-card]');
+      if (card) openDialogFor(card);
+    });
+    el.addEventListener('keydown', (event) => {
+      const keyboardEvent = event as KeyboardEvent;
+      if (keyboardEvent.key !== 'Enter' && keyboardEvent.key !== ' ') return;
+      const card = (event.target as HTMLElement).closest<HTMLElement>('[data-movie-card]');
+      if (card) {
+        event.preventDefault();
+        openDialogFor(card);
+      }
+    });
+  });
+
+  dialogClose?.addEventListener('click', () => dialog?.close());
+
+  dialog?.addEventListener('click', (event) => {
+    // Cerrar al clickear el backdrop (fuera del contenido)
+    if (event.target === dialog) dialog.close();
+  });
+</script>

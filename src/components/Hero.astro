@@ -8,61 +8,177 @@ const { totalMovies } = Astro.props;
 
 <section class="hero" id="top">
   <div class="container hero-inner">
-    <p class="eyebrow">Actividad diagnóstico · Frontend 5to</p>
-    <h1>Encontrá tu próxima película</h1>
-    <p class="subtitle">
-      Un catálogo de {totalMovies} películas populares, con búsqueda, filtros por
-      género y orden por rating, año o título. Datos obtenidos de la API de
-      TMDB.
-    </p>
-    <a href="#catalogo" class="cta">Ver catálogo ↓</a>
+    <div class="hero-copy">
+      <p class="eyebrow">Actividad diagnóstico · Frontend 5to</p>
+      <h1>Encontrá tu<br />próxima<br /><span>película</span></h1>
+      <p class="subtitle">
+        Un catálogo de {totalMovies} películas populares, con búsqueda, filtros por
+        género y orden por rating, año o título. Datos obtenidos de la API de
+        TMDB.
+      </p>
+      <a href="#catalogo" class="ticket-cta">
+        <span class="ticket-cta-main">Ver catálogo</span>
+        <span class="ticket-cta-side">↓</span>
+      </a>
+    </div>
+
+    <div class="ticket-stack" aria-hidden="true">
+      <div class="mini-ticket t1">
+        <span>ADMIT ONE</span>
+        <strong>★ 8.7</strong>
+      </div>
+      <div class="mini-ticket t2">
+        <span>FILA · 5</span>
+        <strong>2010</strong>
+      </div>
+      <div class="mini-ticket t3">
+        <span>ASIENTO · 12</span>
+        <strong>🍿</strong>
+      </div>
+    </div>
   </div>
 </section>
 
 <style>
   .hero {
-    background: linear-gradient(160deg, var(--accent) 0%, var(--accent-hover) 100%);
-    color: var(--accent-contrast);
+    background: var(--surface);
+    overflow: hidden;
   }
 
   .hero-inner {
-    padding-block: clamp(3rem, 8vw, 6rem);
-    max-width: 60ch;
+    padding-block: clamp(3rem, 7vw, 5.5rem);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: center;
   }
 
   .eyebrow {
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    font-size: 0.8rem;
-    font-weight: 600;
-    opacity: 0.85;
+    letter-spacing: 0.1em;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--gold);
     margin-bottom: 0.75rem;
   }
 
   .hero h1 {
-    font-size: clamp(2rem, 5vw, 3.2rem);
-    line-height: 1.1;
-    margin-bottom: 1rem;
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 9vw, 5rem);
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    margin-bottom: 1.1rem;
+  }
+
+  .hero h1 span {
+    color: var(--accent);
   }
 
   .subtitle {
-    opacity: 0.9;
+    color: var(--text-muted);
+    max-width: 42ch;
     margin-bottom: 1.75rem;
   }
 
-  .cta {
-    display: inline-block;
-    background: var(--surface);
-    color: var(--accent);
+  .ticket-cta {
+    display: inline-flex;
+    align-items: stretch;
     text-decoration: none;
-    font-weight: 600;
-    padding: 0.75rem 1.5rem;
+    font-weight: 700;
     border-radius: 999px;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.15s ease;
   }
 
-  .cta:hover {
+  .ticket-cta:hover {
     transform: translateY(-2px);
+  }
+
+  .ticket-cta-main {
+    background: var(--accent);
+    color: var(--accent-contrast);
+    padding: 0.85rem 1.6rem;
+  }
+
+  .ticket-cta-side {
+    background: var(--gold);
+    color: var(--accent-contrast);
+    padding: 0.85rem 1rem;
+    border-left: 2px dashed rgba(255, 255, 255, 0.6);
+  }
+
+  /* Pila decorativa de mini-tickets, solo visual */
+  .ticket-stack {
+    display: none;
+  }
+
+  .mini-ticket {
+    position: absolute;
+    width: 188px;
+    padding: 0.85rem 1.1rem;
+    background: var(--bg);
+    border: 2px dashed var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
     box-shadow: var(--shadow);
+  }
+
+  .mini-ticket span {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    max-width: 8ch;
+  }
+
+  .mini-ticket strong {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    letter-spacing: 0.03em;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .t1 {
+    top: 0;
+    left: 4%;
+    transform: rotate(-7deg);
+    z-index: 3;
+  }
+
+  .t2 {
+    top: 108px;
+    left: 22%;
+    transform: rotate(5deg);
+    z-index: 2;
+    background: var(--surface-hover);
+  }
+
+  .t3 {
+    top: 216px;
+    left: 2%;
+    transform: rotate(-3deg);
+    z-index: 1;
+    background: var(--surface-hover);
+  }
+
+  @media (min-width: 860px) {
+    .hero-inner {
+      grid-template-columns: 1.3fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .ticket-stack {
+      display: block;
+      position: relative;
+      justify-self: end;
+      width: 100%;
+      max-width: 260px;
+      height: 320px;
+    }
   }
 </style>

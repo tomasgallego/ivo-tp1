@@ -29,7 +29,8 @@ const averageRating =
     <section class="section" id="catalogo">
       <div class="container">
         <div class="section-heading">
-          <h2>Catálogo</h2>
+          <h2 class="kicker"><span class="kicker-number">01</span> Catálogo</h2>
+          <div class="rule"></div>
           <p>Buscá por título, filtrá por género y ordená como prefieras.</p>
         </div>
 
@@ -58,11 +59,12 @@ const averageRating =
     <section class="section section-alt" id="destacadas">
       <div class="container">
         <div class="section-heading">
-          <h2>Destacadas</h2>
+          <h2 class="kicker"><span class="kicker-number">02</span> Destacadas</h2>
+          <div class="rule"></div>
           <p>Las mejor puntuadas de todo el catálogo.</p>
         </div>
 
-        <div class="movie-grid">
+        <div class="movie-grid movie-grid--featured">
           {featured.map((movie) => (
             <MovieCard
               id={movie.id}
@@ -81,7 +83,8 @@ const averageRating =
     <section class="section" id="about">
       <div class="container">
         <div class="section-heading">
-          <h2>Sobre el proyecto</h2>
+          <h2 class="kicker"><span class="kicker-number">03</span> Sobre el proyecto</h2>
+          <div class="rule"></div>
           <p>
             CineLista es un catálogo estático hecho con Astro para la actividad
             diagnóstico de Frontend. Los datos se obtienen de la API de TMDB
@@ -120,13 +123,18 @@ const averageRating =
 <style>
   .section-alt {
     background: var(--surface);
-    border-block: 1px solid var(--border);
   }
 
   .movie-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-    gap: 1.1rem;
+    gap: 1.6rem 1.1rem;
+    /* las "perforaciones" de cada card imitan el fondo de esta sección */
+    --notch-bg: var(--bg);
+  }
+
+  .movie-grid--featured {
+    --notch-bg: var(--surface);
   }
 
   .empty-state {
@@ -138,22 +146,35 @@ const averageRating =
   .stats-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 1rem;
+    gap: 1.2rem;
+  }
+
+  .stats-grid > :global(.stat-card:nth-child(1)) {
+    transform: rotate(-2deg);
+  }
+
+  .stats-grid > :global(.stat-card:nth-child(2)) {
+    transform: rotate(1.5deg);
+  }
+
+  .stats-grid > :global(.stat-card:nth-child(3)) {
+    transform: rotate(-1deg);
   }
 
   .movie-dialog {
     max-width: min(640px, 92vw);
     width: 100%;
-    border: none;
+    border: 2px dashed var(--border);
     border-radius: var(--radius);
     padding: 0;
     background: var(--surface);
     color: var(--text);
     box-shadow: var(--shadow);
+    overflow: hidden;
   }
 
   .movie-dialog::backdrop {
-    background: rgba(10, 10, 20, 0.6);
+    background: rgba(16, 10, 4, 0.65);
     backdrop-filter: blur(2px);
   }
 
@@ -164,11 +185,12 @@ const averageRating =
     width: 2rem;
     height: 2rem;
     border-radius: 50%;
-    border: none;
-    background: rgba(0, 0, 0, 0.55);
-    color: #fff;
+    border: 2px dashed var(--gold);
+    background: var(--surface);
+    color: var(--accent);
     cursor: pointer;
-    z-index: 1;
+    z-index: 2;
+    font-weight: 700;
   }
 
   .dialog-content {
@@ -177,20 +199,23 @@ const averageRating =
   }
 
   .dialog-poster {
+    position: relative;
     background: var(--surface-hover);
     background-size: cover;
     background-position: center;
     min-height: 220px;
-    border-radius: var(--radius) 0 0 var(--radius);
+    border-right: 2px dashed var(--border);
   }
 
   .dialog-body {
-    padding: 1.5rem 1.5rem 1.75rem;
+    padding: 1.6rem 1.6rem 1.75rem;
     min-width: 0;
   }
 
   .dialog-body h3 {
-    font-size: 1.3rem;
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    letter-spacing: 0.02em;
     margin-bottom: 0.35rem;
   }
 
@@ -201,8 +226,15 @@ const averageRating =
     margin-bottom: 0.5rem;
   }
 
+  .dialog-meta {
+    color: var(--gold);
+    font-weight: 700;
+  }
+
   .dialog-overview {
-    margin-top: 0.75rem;
+    margin-top: 0.9rem;
+    padding-top: 0.9rem;
+    border-top: 2px dashed var(--border);
     line-height: 1.55;
   }
 
@@ -213,7 +245,8 @@ const averageRating =
 
     .dialog-poster {
       min-height: 200px;
-      border-radius: var(--radius) var(--radius) 0 0;
+      border-right: none;
+      border-bottom: 2px dashed var(--border);
     }
   }
 </style>

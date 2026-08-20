@@ -23,35 +23,42 @@ select {
   color: inherit;
 }
 
-/* Tema: variables por defecto (claro) */
+/*
+  Tema "ticket de cine / marquesina": paleta cálida papel-crema con
+  acentos rojo marquesina y dorado, en vez de la típica dupla azul/violeta.
+*/
 :root {
-  --bg: #f7f7fb;
-  --surface: #ffffff;
-  --surface-hover: #eef0f7;
-  --text: #1a1a2e;
-  --text-muted: #5a5a72;
-  --border: #e1e2ec;
-  --accent: #6c5ce7;
-  --accent-hover: #5a4bd1;
-  --accent-contrast: #ffffff;
-  --danger: #e74c3c;
-  --shadow: 0 4px 16px rgba(26, 26, 46, 0.08);
-  --radius: 14px;
+  --bg: #f3ead9;
+  --surface: #fffaf0;
+  --surface-hover: #ece0c6;
+  --text: #241c12;
+  --text-muted: #6d5c42;
+  --border: #d9c69f;
+  --accent: #c1121f;
+  --accent-hover: #9c0e19;
+  --accent-contrast: #fff8ec;
+  --gold: #b8860b;
+  --shadow: 0 8px 20px rgba(36, 28, 18, 0.14);
+  --radius: 10px;
   --max-width: 1180px;
+
+  --font-display: 'Bebas Neue', 'Arial Narrow', sans-serif;
+  --font-body: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
 }
 
 /* Tema oscuro, aplicado vía data-theme (ver ThemeToggle) */
 :root[data-theme='dark'] {
-  --bg: #14141f;
-  --surface: #1e1e2e;
-  --surface-hover: #272738;
-  --text: #f0f0f7;
-  --text-muted: #a4a4bd;
-  --border: #33334a;
-  --accent: #a29bfe;
-  --accent-hover: #8b82fd;
-  --accent-contrast: #14141f;
-  --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --bg: #16110a;
+  --surface: #221a10;
+  --surface-hover: #2c2214;
+  --text: #f5ead2;
+  --text-muted: #bda780;
+  --border: #423520;
+  --accent: #e63946;
+  --accent-hover: #f0555f;
+  --accent-contrast: #16110a;
+  --gold: #e8b74d;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
 }
 
 html {
@@ -66,7 +73,7 @@ html[data-theme='dark'] {
 body {
   background-color: var(--bg);
   color: var(--text);
-  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  font-family: var(--font-body);
   line-height: 1.5;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
@@ -90,9 +97,29 @@ a {
   margin-bottom: 2rem;
 }
 
-.section-heading h2 {
-  font-size: clamp(1.5rem, 3vw, 2.1rem);
-  margin-bottom: 0.4rem;
+.section-heading .kicker {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+}
+
+.section-heading .kicker .kicker-number {
+  color: var(--gold);
+}
+
+.section-heading .rule {
+  height: 3px;
+  width: 4.5rem;
+  margin-block: 0.5rem 0.9rem;
+  background: repeating-linear-gradient(
+    to right,
+    var(--accent) 0 10px,
+    transparent 10px 16px
+  );
 }
 
 .section-heading p {
@@ -107,6 +134,15 @@ a {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* Franja tipo carrete de película: usada en header y footer */
+.filmstrip {
+  height: 10px;
+  background-color: var(--accent);
+  background-image: radial-gradient(circle at 7px 5px, var(--bg) 3px, transparent 3.5px);
+  background-size: 18px 10px;
+  background-repeat: repeat-x;
 }
 
 @media (max-width: 640px) {

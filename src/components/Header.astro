@@ -11,7 +11,8 @@ const links = [
 <header class="site-header">
   <div class="container header-inner">
     <a href="#top" class="logo">
-      <span aria-hidden="true">🎬</span> CineLista
+      <span class="logo-title"><span aria-hidden="true">🎬</span> CineLista</span>
+      <span class="logo-tag">admit one · now showing</span>
     </a>
 
     <button
@@ -29,13 +30,16 @@ const links = [
 
     <nav id="site-nav" class="site-nav">
       <ul>
-        {links.map((link) => (
-          <li><a href={link.href}>{link.label}</a></li>
+        {links.map((link, index) => (
+          <li>
+            <a href={link.href}><span class="link-index">{String(index + 1).padStart(2, '0')}</span>{link.label}</a>
+          </li>
         ))}
       </ul>
       <ThemeToggle />
     </nav>
   </div>
+  <div class="filmstrip" aria-hidden="true"></div>
 </header>
 
 <style>
@@ -44,23 +48,38 @@ const links = [
     top: 0;
     z-index: 40;
     background: var(--surface);
-    border-bottom: 1px solid var(--border);
   }
 
   .header-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-block: 0.9rem;
+    padding-block: 0.8rem;
   }
 
   .logo {
-    font-size: 1.25rem;
-    font-weight: 700;
     text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+    min-width: 0;
+  }
+
+  .logo-title {
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    letter-spacing: 0.03em;
     display: flex;
     align-items: center;
     gap: 0.4rem;
+  }
+
+  .logo-tag {
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 0.2rem;
   }
 
   .site-nav {
@@ -80,6 +99,16 @@ const links = [
     color: var(--text-muted);
     font-weight: 500;
     transition: color 0.15s ease;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+  }
+
+  .link-index {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
   }
 
   .site-nav a:hover {

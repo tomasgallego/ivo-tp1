@@ -1,0 +1,83 @@
+---
+interface Props {
+  genres: string[];
+}
+
+const { genres } = Astro.props;
+---
+
+<div class="filter-bar">
+  <label class="search-field">
+    <span class="visually-hidden">Buscar película por título</span>
+    <input
+      id="search-input"
+      type="search"
+      placeholder="Buscar por título…"
+      autocomplete="off"
+    />
+  </label>
+
+  <label class="select-field">
+    <span class="visually-hidden">Filtrar por género</span>
+    <select id="genre-select">
+      <option value="all">Todos los géneros</option>
+      {genres.map((genre) => (
+        <option value={genre}>{genre}</option>
+      ))}
+    </select>
+  </label>
+
+  <label class="select-field">
+    <span class="visually-hidden">Ordenar por</span>
+    <select id="sort-select">
+      <option value="rating-desc">Mejor puntuadas</option>
+      <option value="rating-asc">Peor puntuadas</option>
+      <option value="year-desc">Más recientes</option>
+      <option value="year-asc">Más antiguas</option>
+      <option value="title-asc">Título (A-Z)</option>
+    </select>
+  </label>
+
+  <p id="results-count" class="results-count" aria-live="polite"></p>
+</div>
+
+<style>
+  .filter-bar {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .search-field input,
+  .select-field select {
+    width: 100%;
+    padding: 0.65rem 0.9rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .search-field input:focus,
+  .select-field select:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  .results-count {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  @media (min-width: 640px) {
+    .filter-bar {
+      grid-template-columns: 2fr 1fr 1fr;
+      align-items: center;
+    }
+
+    .results-count {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

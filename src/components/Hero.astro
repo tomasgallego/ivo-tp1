@@ -1,0 +1,68 @@
+---
+interface Props {
+  totalMovies: number;
+}
+
+const { totalMovies } = Astro.props;
+---
+
+<section class="hero" id="top">
+  <div class="container hero-inner">
+    <p class="eyebrow">Actividad diagnóstico · Frontend 5to</p>
+    <h1>Encontrá tu próxima película</h1>
+    <p class="subtitle">
+      Un catálogo de {totalMovies} películas populares, con búsqueda, filtros por
+      género y orden por rating, año o título. Datos obtenidos de la API de
+      TMDB.
+    </p>
+    <a href="#catalogo" class="cta">Ver catálogo ↓</a>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background: linear-gradient(160deg, var(--accent) 0%, var(--accent-hover) 100%);
+    color: var(--accent-contrast);
+  }
+
+  .hero-inner {
+    padding-block: clamp(3rem, 8vw, 6rem);
+    max-width: 60ch;
+  }
+
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.8rem;
+    font-weight: 600;
+    opacity: 0.85;
+    margin-bottom: 0.75rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .subtitle {
+    opacity: 0.9;
+    margin-bottom: 1.75rem;
+  }
+
+  .cta {
+    display: inline-block;
+    background: var(--surface);
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .cta:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+</style>

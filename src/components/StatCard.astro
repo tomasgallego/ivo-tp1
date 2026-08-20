@@ -1,0 +1,47 @@
+---
+interface Props {
+  label: string;
+  value: string;
+  icon: string;
+}
+
+const { label, value, icon } = Astro.props;
+---
+
+<div class="stat-card">
+  <span class="stat-icon" aria-hidden="true">{icon}</span>
+  <p class="stat-value">{value}</p>
+  <p class="stat-label">{label}</p>
+</div>
+
+<style>
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    text-align: center;
+    transition: transform 0.15s ease;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .stat-icon {
+    font-size: 1.6rem;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .stat-label {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+</style>

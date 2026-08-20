@@ -1,0 +1,128 @@
+---
+// Card reutilizable: se usa tanto en la sección "Catálogo" como en
+// "Destacadas". Expone los datos en atributos data-* para que el script
+// de filtros/orden y el modal de detalle (en index.astro) puedan leerlos
+// sin duplicar lógica.
+interface Props {
+  id: number;
+  title: string;
+  overview: string;
+  posterUrl: string | null;
+  rating: number;
+  year: number | null;
+  genres: string[];
+}
+
+const { id, title, overview, posterUrl, rating, year, genres } = Astro.props;
+
+const genresAttr = genres.join(',');
+const initials = title
+  .split(' ')
+  .slice(0, 2)
+  .map((word) => word[0])
+  .join('')
+  .toUpperCase();
+---
+
+<article
+  class="movie-card"
+  data-movie-card
+  data-id={id}
+  data-title={title}
+  data-overview={overview}
+  data-poster={posterUrl ?? ''}
+  data-genres={genresAttr}
+  data-rating={rating}
+  data-year={year ?? ''}
+  tabindex="0"
+  role="button"
+  aria-haspopup="dialog"
+>
+  <div class="poster">
+    {posterUrl ? (
+      <img src={posterUrl} alt={`Póster de ${title}`} loading="lazy" />
+    ) : (
+      <div class="poster-fallback" aria-hidden="true">{initials}</div>
+    )}
+    <span class="rating-badge">★ {rating.toFixed(1)}</span>
+  </div>
+  <div class="info">
+    <h3>{title}</h3>
+    <p class="meta">{year ?? 's/f'} · {genres.slice(0, 2).join(', ')}</p>
+  </div>
+</article>
+
+<style>
+  .movie-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .movie-card:hover,
+  .movie-card:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+    border-color: var(--accent);
+    outline: none;
+  }
+
+  .poster {
+    position: relative;
+    aspect-ratio: 2 / 3;
+    background: var(--surface-hover);
+  }
+
+  .poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .poster-fallback {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: linear-gradient(160deg, var(--surface-hover), var(--border));
+  }
+
+  .rating-badge {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background: rgba(0, 0, 0, 0.72);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+  }
+
+  .info {
+    padding: 0.75rem 0.9rem 1rem;
+  }
+
+  .info h3 {
+    font-size: 0.95rem;
+    line-height: 1.3;
+    margin-bottom: 0.3rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .meta {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+</style>

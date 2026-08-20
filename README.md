@@ -45,8 +45,9 @@ npm install
 
 # 2. (Opcional) configurar la API key de TMDB
 cp .env.example .env
-# Editar .env y completar TMDB_API_KEY con una key gratuita de
-# https://www.themoviedb.org/settings/api
+# Editar .env y completar TMDB_API_KEY con el "API Read Access Token
+# (v4 auth)" (el token largo, no el "API Key" corto) que se obtiene
+# gratis en https://www.themoviedb.org/settings/api
 
 # 3. Levantar el servidor de desarrollo
 npm run dev

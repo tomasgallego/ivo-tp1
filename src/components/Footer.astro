@@ -1,0 +1,35 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>Hecho con Astro para la actividad diagnóstico de Frontend.</p>
+    <p>
+      Datos de películas por
+      <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB</a>.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+  }
+
+  .footer-inner {
+    padding-block: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    justify-content: space-between;
+    font-size: 0.85rem;
+  }
+
+  .footer-inner a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .footer-inner a:hover {
+    text-decoration: underline;
+  }
+</style>

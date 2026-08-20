@@ -1,0 +1,116 @@
+/* Reset básico */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+img,
+picture {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* Tema: variables por defecto (claro) */
+:root {
+  --bg: #f7f7fb;
+  --surface: #ffffff;
+  --surface-hover: #eef0f7;
+  --text: #1a1a2e;
+  --text-muted: #5a5a72;
+  --border: #e1e2ec;
+  --accent: #6c5ce7;
+  --accent-hover: #5a4bd1;
+  --accent-contrast: #ffffff;
+  --danger: #e74c3c;
+  --shadow: 0 4px 16px rgba(26, 26, 46, 0.08);
+  --radius: 14px;
+  --max-width: 1180px;
+}
+
+/* Tema oscuro, aplicado vía data-theme (ver ThemeToggle) */
+:root[data-theme='dark'] {
+  --bg: #14141f;
+  --surface: #1e1e2e;
+  --surface-hover: #272738;
+  --text: #f0f0f7;
+  --text-muted: #a4a4bd;
+  --border: #33334a;
+  --accent: #a29bfe;
+  --accent-hover: #8b82fd;
+  --accent-contrast: #14141f;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  line-height: 1.5;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+a {
+  color: inherit;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.section {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.section-heading {
+  margin-bottom: 2rem;
+}
+
+.section-heading h2 {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  margin-bottom: 0.4rem;
+}
+
+.section-heading p {
+  color: var(--text-muted);
+  max-width: 60ch;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding-inline: 1rem;
+  }
+}

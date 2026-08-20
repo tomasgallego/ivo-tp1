@@ -1,0 +1,61 @@
+---
+// Botón que alterna entre tema claro y oscuro, persistiendo la elección
+// en localStorage. La lógica de aplicar el tema al cargar vive en
+// Layout.astro (script anti-flash); acá solo se maneja el toggle en vivo.
+---
+
+<button
+  id="theme-toggle"
+  class="theme-toggle"
+  type="button"
+  aria-label="Cambiar tema claro/oscuro"
+>
+  <span class="icon icon-sun" aria-hidden="true">☀️</span>
+  <span class="icon icon-moon" aria-hidden="true">🌙</span>
+</button>
+
+<style>
+  .theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+    font-size: 1.1rem;
+    line-height: 1;
+  }
+
+  .theme-toggle:hover {
+    background: var(--surface-hover);
+    transform: scale(1.05);
+  }
+
+  .icon-moon {
+    display: none;
+  }
+
+  :global(html[data-theme='dark']) .icon-sun {
+    display: none;
+  }
+
+  :global(html[data-theme='dark']) .icon-moon {
+    display: inline;
+  }
+</style>
+
+<script>
+  const button = document.getElementById('theme-toggle');
+
+  button?.addEventListener('click', () => {
+    const root = document.documentElement;
+    const current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    const next = current === 'dark' ? 'light' : 'dark';
+
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+  });
+</script>
